@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Israk Ahmed Ayon - Digital Marketer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #a855f7; /* Purple-500 */
+            --secondary-color: #6d28d9; /* Violet-700 */
+            --background-start: #0f0c29;
+            --background-mid: #302b63;
+            --background-end: #24243e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to right, var(--background-start), var(--background-mid), var(--background-end));
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Animated Starfield Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+        }
+        
+        @keyframes move-twink-back {
+            from {background-position:0 0;}
+            to {background-position:-10000px 5000px;}
+        }
+
+        .stars, .twinkling {
+            position:absolute;
+            top:0;
+            left:0;
+            right:0;
+            bottom:0;
+            width:100%;
+            height:100%;
+            display:block;
+        }
+
+        .stars {
+            background:#000 url(https://www.script-tutorials.com/demos/360/images/stars.png) repeat top center;
+            z-index:0;
+        }
+
+        .twinkling{
+            background:transparent url(https://www.script-tutorials.com/demos/360/images/twinkling.png) repeat top center;
+            z-index:1;
+            animation:move-twink-back 200s linear infinite;
+        }
+
+        /* Glassmorphism Card Effect */
+        .glass-card {
+            background: rgba(36, 36, 62, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(168, 85, 247, 0.6);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--primary-color);
+        }
+
+        /* Profile Image Glow */
+        .profile-image-container {
+            position: relative;
+        }
+        .profile-image-container::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: conic-gradient(from 180deg at 50% 50%, var(--secondary-color), 50%, var(--primary-color), 100%);
+            animation: spin 4s linear infinite;
+            z-index: 1;
+        }
+        .profile-image {
+            position: relative;
+            z-index: 2;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .modal-content {
+            position: relative;
+            margin: 10% auto;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 600px;
+            transform: translateY(-50px);
+            transition: transform 0.4s ease;
+            background: linear-gradient(135deg, #1e1b4b, #2c2a5c);
+            border-radius: 1rem;
+            border: 1px solid var(--primary-color);
+        }
+        .modal-show {
+            opacity: 1;
+        }
+        .modal-show .modal-content {
+            transform: translateY(0);
+        }
+        .close-btn {
+            color: #aaa;
+            position: absolute; top: 1rem; right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            transition: 0.3s;
+            line-height: 1;
+        }
+        .close-btn:hover, .close-btn:focus { color: #fff; cursor: pointer; }
+        
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animated-bg">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+    </div>
+
+    <main class="relative z-10 container mx-auto px-6 py-12 md:py-20">
+
+        <!-- Header Section -->
+        <header class="grid md:grid-cols-5 gap-10 items-center min-h-[85vh]">
+            <div class="md:col-span-3 text-center md:text-left reveal">
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-4">MD Israk Ahmed Ayon</h1>
+                <p class="text-2xl md:text-3xl text-purple-300 mb-6">Digital Marketer</p>
+                <p class="text-lg text-gray-300 mb-8 max-w-xl mx-auto md:mx-0">Specialised in Meta Ads, Website SEO, Tracking setup & Marketing Funnel.</p>
+                <blockquote class="border-l-4 border-purple-500 pl-6 italic text-gray-200 text-lg">
+                    "A Digital Servant who works for E-commerce businesses to grow brand visibility & sell."
+                </blockquote>
+            </div>
+            <div class="md:col-span-2 flex justify-center items-center reveal">
+                <div class="profile-image-container w-64 h-64 md:w-80 md:h-80">
+                    <img src="https://storage.googleapis.com/gemini-prod-us-west1-d8588820f124/uploaded_files/Thread%20Professional%20DP.jpg-eb760549-261f-4064-afde-7835f288e625" alt="MD Israk Ahmed Ayon" class="profile-image w-full h-full object-cover rounded-full">
+                </div>
+            </div>
+        </header>
+
+        <!-- Experience Section -->
+        <section class="py-20 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-white">Experience</h2>
+            <div class="flex flex-wrap justify-center gap-8">
+                <button onclick="openModal('modal1')" class="glass-card text-white py-6 px-10 rounded-lg w-full sm:w-auto text-center cursor-pointer">
+                    <h3 class="text-2xl font-semibold">Marketing Manager</h3>
+                    <p class="text-md text-purple-300">Lighten Physics</p>
+                </button>
+                 <button onclick="openModal('modal2')" class="glass-card text-white py-6 px-10 rounded-lg w-full sm:w-auto text-center cursor-pointer">
+                     <h3 class="text-2xl font-semibold">Social Media Manager</h3>
+                    <p class="text-md text-purple-300">SMART CONSORTIUM</p>
+                </button>
+                 <button onclick="openModal('modal3')" class="glass-card text-white py-6 px-10 rounded-lg w-full sm:w-auto text-center cursor-pointer">
+                     <h3 class="text-2xl font-semibold">Freelance Marketplaces</h3>
+                    <p class="text-md text-purple-300">Fiverr & Client Projects</p>
+                </button>
+                <button onclick="openModal('modal4')" class="glass-card text-white py-6 px-10 rounded-lg w-full sm:w-auto text-center cursor-pointer">
+                    <h3 class="text-2xl font-semibold">Digital Marketer & Consultant</h3>
+                    <p class="text-md text-purple-300">Avellyn</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="py-20 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-white">Offers & Pricing</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Tier 1 -->
+                <div class="glass-card p-8 flex flex-col">
+                    <h3 class="text-2xl font-bold text-purple-300 mb-2">Starter Audit</h3>
+                    <p class="text-5xl font-bold text-white mb-6">$30</p>
+                    <ul class="space-y-4 text-gray-300 flex-grow mb-8">
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Audit of Social Media Platforms</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Website Technical & Theme Audit</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Free Advice to enhance performance</span></li>
+                    </ul>
+                    <button class="btn-primary text-white font-bold py-3 px-4 rounded-lg mt-auto">Choose Plan</button>
+                </div>
+                <!-- Tier 2 -->
+                 <div class="glass-card p-8 flex flex-col border-2 border-purple-500 relative ring-4 ring-purple-500/20">
+                    <span class="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 bg-purple-500 text-white text-sm font-bold px-4 py-1 rounded-full">POPULAR</span>
+                    <h3 class="text-2xl font-bold text-purple-300 mb-2 mt-4">Growth Plan</h3>
+                    <p class="text-5xl font-bold text-white mb-6">$120</p>
+                    <ul class="space-y-4 text-gray-300 flex-grow mb-8">
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>All Starter Audit features</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Competitor Analysis</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Marketing Funnel Creation</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Website SEO (Technical)</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Meta ADs (1 phase)</span></li>
+                    </ul>
+                    <p class="text-sm mt-auto text-purple-200 text-center">📝 Includes 2 Reviews</p>
+                    <button class="btn-primary text-white font-bold py-3 px-4 rounded-lg mt-4">Choose Plan</button>
+                </div>
+                <!-- Tier 3 -->
+                <div class="glass-card p-8 flex flex-col">
+                    <h3 class="text-2xl font-bold text-purple-300 mb-2">Full-Ecommerce</h3>
+                    <p class="text-5xl font-bold text-white mb-6">$250</p>
+                    <p class="text-sm text-yellow-300 mb-4 font-semibold">(1 slot/month)</p>
+                    <ul class="space-y-4 text-gray-300 flex-grow mb-8">
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>All previous tier features</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>20 Social Media Posts/Month</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Full Tracking Setup</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Full Website SEO</span></li>
+                    </ul>
+                    <p class="text-sm mt-auto text-purple-200 text-center">📝 Includes 5 Reviews</p>
+                    <button class="btn-primary text-white font-bold py-3 px-4 rounded-lg mt-4">Choose Plan</button>
+                </div>
+                <!-- Social Media Pack -->
+                <div class="glass-card p-8 flex flex-col">
+                    <h3 class="text-2xl font-bold text-purple-300 mb-2">Social Media Pack</h3>
+                    <p class="text-5xl font-bold text-white mb-6">$98</p>
+                    <ul class="space-y-4 text-gray-300 flex-grow mb-8">
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Social Media Audit</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Content Script (15 posts/month)</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Meta Ads Management</span></li>
+                        <li class="flex items-start"><span class="text-purple-400 mr-3 mt-1">✓</span><span>Competitor Analysis</span></li>
+                    </ul>
+                    <p class="text-sm mt-auto text-purple-200 text-center">📝 Includes unlimited Reviews!</p>
+                    <button class="btn-primary text-white font-bold py-3 px-4 rounded-lg mt-4">Choose Plan</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="py-20 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-white">Get In Touch</h2>
+            <div class="flex flex-wrap justify-center items-center gap-8">
+                <!-- Email -->
+                <a href="mailto:israkayon250@gmail.com" class="flex items-center space-x-4 glass-card p-4 rounded-lg hover:text-purple-300 transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"></path></svg>
+                    <span>israkayon250@gmail.com</span>
+                </a>
+                <!-- WhatsApp -->
+                <a href="https://wa.me/01960773274" target="_blank" class="flex items-center space-x-4 glass-card p-4 rounded-lg hover:text-purple-300 transition-colors">
+                     <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.3-1.4c1.45.77 3.05 1.18 4.69 1.18h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM17.5 14.3c-.28-.14-1.67-.82-1.93-.91-.25-.1-.44-.14-.62.14-.18.28-.73.91-.89 1.1-.16.18-.32.2-.6.07-.28-.14-1.17-.43-2.23-1.37-.82-.72-1.37-1.62-1.53-1.89-.16-.28-.01-.43.13-.56.13-.13.28-.32.42-.48.14-.17.18-.28.28-.46.1-.19.05-.37-.02-.5-.07-.14-.62-1.5-1.09-2.58-.46-1.08-.92-.91-1.09-.91-.16 0-.34-.02-.52-.02-.18 0-.46.07-.7.34-.25.28-.96.94-.96 2.3 0 1.36.99 2.66 1.13 2.84.14.18 1.96 3.01 4.75 4.22 2.79 1.2 2.79.8 3.28.75.5-.04 1.67-.68 1.9-1.34.24-.65.24-1.2.17-1.34-.07-.13-.25-.21-.52-.35z"></path></svg>
+                    <span>01960773274</span>
+                </a>
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/ayon500b87b2230a/" target="_blank" class="flex items-center space-x-4 glass-card p-4 rounded-lg hover:text-purple-300 transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.5 7H6v10h2.5V7zM7.25 5.5A1.25 1.25 0 1 0 6 4.25a1.25 1.25 0 0 0 1.25 1.25zM18 10.5c-1.38 0-2.5 1.12-2.5 2.5v4.5H13V12c0-1.38-1.12-2.5-2.5-2.5S8 10.62 8 12v5H5.5V9.75c0-1.24.7-2.32 1.75-2.75A2.5 2.5 0 0 1 10 7.5a2.5 2.5 0 0 1 2.5 2.5v.5h.5a2.5 2.5 0 0 1 2.5 2.5v4.5h2.5V13a2.5 2.5 0 0 0-2.5-2.5z"></path></svg>
+                    <span>LinkedIn Profile</span>
+                </a>
+                <!-- Fiverr -->
+                 <a href="https://www.fiverr.com/users/ayon_ahmed2005/" target="_blank" class="flex items-center space-x-4 glass-card p-4 rounded-lg hover:text-purple-300 transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M18.57,5.43H14.29V3.86h2.14a1.07,1.07,0,1,0,0-2.14H12.14a1.07,1.07,0,1,0,0,2.14h1.07V5.43H9.86V3.86h1.07a1.07,1.07,0,1,0,0-2.14H6.57A1.07,1.07,0,1,0,6.57,3.86H7.71V5.43H5.43A1.07,1.07,0,1,0,5.43,7.57H7.71V9.29H6.57A1.07,1.07,0,1,0,6.57,11.43h1.07v1.71H5.43a1.07,1.07,0,1,0,0,2.14H7.71v1.72H6.57a1.07,1.07,0,1,0,0,2.14h4.36V17.29H9.86a1.07,1.07,0,1,0,0,2.14h8.71a1.07,1.07,0,1,0,0-2.14H17.5V15.14h1.07a1.07,1.07,0,1,0,0-2.14H17.5V11.29h1.07a1.07,1.07,0,1,0,0-2.14H17.5V7.57h1.07A1.07,1.07,0,1,0,18.57,5.43Z"></path></svg>
+                    <span>Fiverr Profile</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Final Message & Footer -->
+        <footer class="text-center py-20 reveal">
+            <p class="text-3xl md:text-4xl italic text-white max-w-4xl mx-auto mb-8">
+                "Digital Marketing is not about tools, so I decided to work with your business, not only the specific boost part"
+            </p>
+            <p class="text-xl text-purple-300 mb-10">Thank you for considering my services.</p>
+            <a href="mailto:israkayon250@gmail.com" class="btn-primary text-white font-bold py-4 px-10 text-lg rounded-lg inline-block">Contact Me</a>
+        </footer>
+    </main>
+
+    <!-- Modals -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal1')">&times;</span>
+            <h2 class="text-3xl font-bold text-purple-300 mb-4">Marketing Manager</h2>
+            <p class="text-lg text-gray-300 mb-2">Lighten Physics (Educational Platform)</p>
+            <p class="text-sm text-gray-400 mb-6">March 2024 - August 2024</p>
+            <p class="text-gray-200 leading-relaxed">As Marketing Manager, I developed and executed comprehensive marketing strategies across all digital channels, including social media, email campaigns, and content creation. This resulted in a significant boost in brand visibility and platform usage. I also contributed my skills as a short-form video editor during this 6-month journey.</p>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal2')">&times;</span>
+            <h2 class="text-3xl font-bold text-purple-300 mb-4">Social Media Manager & Advisor</h2>
+            <p class="text-lg text-gray-300 mb-2">SMART CONSORTIUM (Garments Factory)</p>
+            <p class="text-sm text-gray-400 mb-6">2024 - Present</p>
+            <p class="text-gray-200 leading-relaxed">At SMART Consortium, I serve a dual role as the Social Media Manager and Lead Online Marketing Advisor. My responsibilities include managing all company social media platforms, creating content that reflects daily operations, and promoting key updates. As Lead Advisor, I guide the company's digital marketing strategies to ensure our online activities effectively connect with our target audience and maintain a competitive edge in the industry.</p>
+        </div>
+    </div>
+
+     <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal3')">&times;</span>
+            <h2 class="text-3xl font-bold text-purple-300 mb-4">Freelance Marketplace Experience</h2>
+            <p class="text-lg text-gray-300 mb-2">Fiverr & Outside Marketplace</p>
+            <p class="text-sm text-gray-400 mb-6">Since 2023</p>
+            <p class="text-gray-200 leading-relaxed">I have been working on Fiverr as a Digital Marketing specialist since 2023. Over the past 2 years, I’ve completed diverse projects for global clients. My expertise includes Meta Ads, SEO, and marketing funnel creation for e-commerce brands.</p>
+        </div>
+    </div>
+
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal4')">&times;</span>
+            <h2 class="text-3xl font-bold text-purple-300 mb-4">Digital Marketer & Consultant</h2>
+            <p class="text-lg text-gray-300 mb-2">Avellyn (A fashion Modest Brand in BD, USA, Canada)</p>
+            <p class="text-sm text-gray-400 mb-6">2024 - Present</p>
+            <p class="text-gray-200 leading-relaxed mb-6">I have been working at Avellyn as a Meta Ad expert & Website SEO expert for 1 year & spent 3200$+ on AD with ROAS 3.6X & 3x revenue. I helped to create a Brand from an online business with proper audience targeting & Marketing Funnel. I am also doing website SEO with major technical fixes & content updates. My client is so happy with my work & is still interested in working with me more in the 2nd phase.</p>
+            <img src="https://storage.googleapis.com/gemini-prod-us-west1-d8588820f124/uploaded_files/avellyn%206.jpg-79659864-038d-4a56-88a2-c8a8488808a5" alt="Avellyn Project Screenshot" class="rounded-lg w-full object-cover">
+        </div>
+    </div>
+
+    <script>
+        // Modal script
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = "block";
+            setTimeout(() => { modal.classList.add('modal-show'); }, 10);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('modal-show');
+            setTimeout(() => { modal.style.display = "none"; }, 400);
+        }
+
+        window.onclick = function(event) {
+            document.querySelectorAll('.modal').forEach(modal => {
+                if (event.target == modal) {
+                    closeModal(modal.id);
+                }
+            });
+        }
+        
+        // Scroll animation script
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
